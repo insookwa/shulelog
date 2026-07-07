@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Platform overview</h1>
+<div class="grid">
+  {% for s in schools %}
+  <div class="panel">
+    <h2>{{ s.name }}</h2>
+    <p class="muted">{{ s.code }} · <span class="chip">{{ s.get_subscription_status_display }}</span></p>
+    <a class="btn ghost" href="{% url 'schools:switch' s.pk %}">Open school</a>
+  </div>
+  {% empty %}
+  <div class="panel"><h2>No schools yet</h2>
+    <p class="muted">Add the first school from the <a href="/admin/schools/school/add/">admin</a>.</p></div>
+  {% endfor %}
+</div>
+{% endblock %}

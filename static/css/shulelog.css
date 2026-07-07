@@ -1,0 +1,112 @@
+/* ShuleLog — exercise-book palette: biro blue ink on ruled paper, amber scan accent */
+:root {
+  --paper: #f6f6f1;
+  --card: #ffffff;
+  --ink: #16213e;
+  --ink-soft: #5a627a;
+  --biro: #2b46b8;
+  --biro-deep: #1e337f;
+  --amber: #f5b301;
+  --ok: #178a50;
+  --bad: #d92d20;
+  --line: #e3e4dc;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+h1, h2, h3, .brand {
+  font-family: "Bricolage Grotesque", "Inter", sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Top bar */
+.topbar {
+  background: var(--biro-deep);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 20px;
+}
+.topbar .brand { font-weight: 700; font-size: 1.15rem; color: #fff; text-decoration: none; }
+.topbar .brand span { color: var(--amber); }
+.topbar .spacer { flex: 1; }
+.topbar .who { font-size: 0.85rem; opacity: 0.85; }
+.topbar select {
+  background: var(--biro); color: #fff; border: 1px solid rgba(255,255,255,.25);
+  border-radius: 8px; padding: 4px 8px; font-size: 0.85rem;
+}
+.topbar a.link { color: #fff; opacity: .85; text-decoration: none; font-size: .85rem; }
+.topbar a.link:hover { opacity: 1; }
+
+.wrap { max-width: 1080px; margin: 28px auto; padding: 0 20px; }
+
+/* Cards */
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 18px;
+}
+.panel h2 { margin: 0 0 6px; font-size: 1.05rem; }
+.panel .muted { color: var(--ink-soft); font-size: .9rem; }
+
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+
+/* Buttons & fields */
+.btn {
+  display: inline-block; background: var(--biro); color: #fff; border: 0;
+  border-radius: 10px; padding: 10px 18px; font-weight: 600; font-size: .92rem;
+  cursor: pointer; text-decoration: none;
+}
+.btn:hover { background: var(--biro-deep); }
+.btn.ghost { background: transparent; color: var(--biro); border: 1.5px solid var(--biro); }
+.field {
+  width: 100%; padding: 11px 13px; border: 1.5px solid var(--line);
+  border-radius: 10px; font: inherit; background: #fff; margin-bottom: 12px;
+}
+.field:focus { outline: 2px solid var(--amber); border-color: var(--amber); }
+
+/* Messages */
+.msg { border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; font-size: .9rem; }
+.msg.success { background: #e7f6ee; color: var(--ok); }
+.msg.warning { background: #fdf3d7; color: #8a6d00; }
+.msg.error   { background: #fdecea; color: var(--bad); }
+.msg.info    { background: #e9edfb; color: var(--biro-deep); }
+
+/* Login — ID-card motif */
+.login-stage { min-height: 100vh; display: grid; place-items: center; background:
+  linear-gradient(160deg, var(--biro-deep) 0%, var(--biro) 70%, #3a57d4 100%); padding: 20px; }
+.id-card {
+  width: 380px; max-width: 100%; background: var(--card); border-radius: 18px;
+  overflow: hidden; box-shadow: 0 24px 60px rgba(10, 18, 50, .45);
+}
+.id-card .stripe { height: 12px; background:
+  repeating-linear-gradient(90deg, var(--amber) 0 26px, var(--ink) 26px 52px); }
+.id-card .inner { padding: 30px 30px 26px; }
+.id-card h1 { margin: 0; font-size: 1.6rem; }
+.id-card h1 span { color: var(--biro); }
+.id-card p.tag { color: var(--ink-soft); font-size: .85rem; margin: 4px 0 22px; }
+.errorlist { color: var(--bad); font-size: .85rem; margin: 0 0 10px; padding-left: 18px; }
+
+/* Role chip */
+.chip {
+  display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .04em;
+  text-transform: uppercase; padding: 3px 10px; border-radius: 999px;
+  background: #e9edfb; color: var(--biro-deep);
+}
+.chip.duty { background: #fdf3d7; color: #8a6d00; }
+
+@media (max-width: 640px) {
+  .topbar { flex-wrap: wrap; }
+  .wrap { margin-top: 18px; }
+}

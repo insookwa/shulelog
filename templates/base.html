@@ -1,0 +1,46 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ SITE_NAME }}{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/shulelog.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+{% block body %}
+<header class="topbar">
+  <a class="brand" href="{% url 'core:dashboard' %}">Shule<span>Log</span></a>
+  {% if current_school %}<span class="who">{{ current_school.name }}</span>{% endif %}
+  <span class="spacer"></span>
+  {% if user.is_authenticated %}
+    {% if user.is_super_admin and switchable_schools %}
+      <form method="get" action="" id="schoolSwitch">
+        <select onchange="if(this.value) window.location=this.value;">
+          <option value="">Switch school…</option>
+          <option value="{% url 'schools:switch_clear' %}">All schools</option>
+          {% for s in switchable_schools %}
+            <option value="{% url 'schools:switch' s.pk %}">{{ s.name }}</option>
+          {% endfor %}
+        </select>
+      </form>
+    {% endif %}
+    <span class="who">{{ user }} · {{ user.get_role_display }}</span>
+    <form method="post" action="{% url 'accounts:logout' %}" style="display:inline">
+      {% csrf_token %}<button class="btn ghost" style="padding:5px 12px;color:#fff;border-color:rgba(255,255,255,.4)">Log out</button>
+    </form>
+  {% endif %}
+</header>
+
+<main class="wrap">
+  {% if messages %}
+    {% for m in messages %}<div class="msg {{ m.tags }}">{{ m }}</div>{% endfor %}
+  {% endif %}
+  {% block content %}{% endblock %}
+</main>
+{% endblock %}
+</body>
+</html>

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Hello, {{ user.first_name|default:user.username }}
+  {% if user.is_on_duty %}<span class="chip duty">On duty</span>{% endif %}</h1>
+<div class="grid">
+  <div class="panel"><h2>Scan class attendance</h2><p class="muted">Open your phone camera and scan student cards after each lesson. <em>Phase 5.</em></p></div>
+  {% if user.can_scan_kitchen %}
+  <div class="panel"><h2>Kitchen scan</h2><p class="muted">You are on duty — scan cards at the kitchen. <em>Phase 4.</em></p></div>
+  {% endif %}
+</div>
+{% endblock %}
